@@ -440,7 +440,7 @@ function xam() {
   if (!s) {
     const best = set => S.x && S.x[set.id] != null ? `Лучший результат: <b>${S.x[set.id]}/${set.qs.length}</b>` : 'Ещё не решала';
     const tile = set => `<button class="tile" data-act="xStart" data-arg="${set.id}">${set.badge ? `<span class="badge">${esc(set.badge)}</span>` : ''}<h3>${esc(set.title)}</h3><div class="sm mut">${esc(set.sub || '')}</div>${set.src ? `<div class="sm mut" style="margin-top:4px;font-size:12px">Источник: ${esc(set.src)}</div>` : ''}<div class="sm" style="margin-top:8px">${best(set)}</div></button>`;
-    $app.innerHTML = `<h1>Экзаменационные тесты</h1><p class="mut" style="max-width:66ch">10 вопросов в формате настоящего экзамена: варианты (a)–(e), «all of the above», «which would NOT…». Ответы и объяснения появятся только после сдачи. На экзамене на тест разумно тратить 10–15 минут.</p>
+    $app.innerHTML = `<h1>Экзаменационные тесты</h1><p class="mut" style="max-width:66ch">10 вопросов в формате настоящего экзамена: варианты (a)–(e), «all of the above», «which would NOT…». Ответы и объяснения появятся только после сдачи. Время не ограничено (на самом экзамене на тест разумно тратить 10–15 минут).</p>
     <div class="modh">Реальные экзамены</div><div class="grid2">${XS.filter(x => x.real && !x.grp).map(tile).join('')}</div>
     <div class="modh" style="margin-top:26px">Тренировка из папки «law тренировка» · прошлые экзамены и моки</div><div class="grid2">${XS.filter(x => x.grp).map(tile).join('')}</div>
     <div class="modh" style="margin-top:26px">Тренировочные варианты · модули 1 и 2 вперемешку</div><div class="grid2">${XS.filter(x => !x.real && !x.grp).map(tile).join('')}</div>
@@ -448,9 +448,8 @@ function xam() {
     return;
   }
   if (!s.done) {
-    if (!timers.x) tickX();
-    const x = s.list[s.i], q = x.q, answered = s.list.filter(y => y.a !== null).length, left = Math.round((s.end - Date.now()) / 1000);
-    $app.innerHTML = `<p class="sm"><a href="#xam" data-act="xBack">← Выйти к списку вариантов</a></p><div class="row" style="justify-content:space-between"><div><span class="badge">${esc(s.title)}</span><div class="sm mut">отвечено ${answered} из ${s.list.length}</div></div><div class="timer ${left < 120 ? 'low' : ''}" id="xtm">${left > 0 ? fmt(left) : 'Время!'}</div></div>
+    const x = s.list[s.i], q = x.q, answered = s.list.filter(y => y.a !== null).length;
+    $app.innerHTML = `<p class="sm"><a href="#xam" data-act="xBack">← Выйти к списку вариантов</a></p><div class="row" style="justify-content:space-between"><div><span class="badge">${esc(s.title)}</span><div class="sm mut">отвечено ${answered} из ${s.list.length}</div></div></div>
     <div class="navgrid">${s.list.map((y, i) => `<button class="${y.a !== null ? 'a' : ''} ${i === s.i ? 'c' : ''}" data-act="xGo" data-arg="${i}" aria-label="Вопрос ${i + 1}">${i + 1}</button>`).join('')}</div>
     <div class="q"><p class="sm mut" style="margin:0 0 6px">${s.i + 1}. (1 mark)</p><p class="stem">${esc(q.q)}</p>
     ${q.o.map((o, i) => `<button class="opt ${x.a === o ? 'sel' : ''}" data-act="xAns" data-arg="${i}"><span class="k">${XL[i]}</span><span>${esc(o)}</span></button>`).join('')}
